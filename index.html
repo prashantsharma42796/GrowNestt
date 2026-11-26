@@ -1,0 +1,1126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KidsConnect | Community Activity Directory</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+
+:root {
+    --primary: #6654db;
+    --secondary: #efedff;
+    --background: #f6f7fc;
+    --surface: #ffffff;
+    --text: #22243b;
+    --muted: #777b91;
+    --shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+body.dark {
+    --background: #141729;
+    --surface: #20253c;
+    --text: #f5f5fa;
+    --muted: #b7bad0;
+    --secondary: #30304e;
+    --shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== HEADER ===== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+#themeBtn {
+    border: none;
+    background: var(--secondary);
+    padding: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background: linear-gradient(120deg, #303d91, #8566e9);
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    background: #ffffff25;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #ffd66b;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: #4938bd;
+    transform: translateY(-3px);
+}
+
+.hero .primary-btn {
+    background: white;
+    color: #4938bd;
+}
+
+/* ===== STATISTICS ===== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 35px 8%;
+}
+
+.stat {
+    background: var(--surface);
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.stat h2 {
+    color: var(--primary);
+    font-size: 34px;
+}
+
+.stat p {
+    color: var(--muted);
+}
+
+/* ===== ACTIVITIES ===== */
+
+.section {
+    padding: 60px 8%;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+input, select {
+    padding: 13px;
+    border: 1px solid #dedee8;
+    border-radius: 9px;
+    outline: none;
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: var(--surface);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 9px 0;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.card-actions button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.card-actions .favorite {
+    flex: 0 0 45px;
+    background: var(--secondary);
+    color: var(--primary);
+}
+
+/* ===== RECOMMENDATION ===== */
+
+.recommend {
+    background: var(--secondary);
+    text-align: center;
+}
+
+.recommend h2 {
+    font-size: 30px;
+}
+
+.recommend p {
+    margin: 12px 0 22px;
+    color: var(--muted);
+}
+
+.recommend select {
+    max-width: 250px;
+    margin-right: 10px;
+}
+
+#recommendResults {
+    margin-top: 25px;
+    line-height: 2;
+}
+
+/* ===== REGISTRATIONS ===== */
+
+.registration-item {
+    background: var(--surface);
+    padding: 18px;
+    border-radius: 10px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+}
+
+.remove-btn {
+    border: none;
+    background: transparent;
+    color: #e14b4b;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ===== MODAL ===== */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 430px;
+    padding: 30px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: 22px;
+}
+
+.modal-content label {
+    display: block;
+    margin: 12px 0 7px;
+}
+
+.modal-content input,
+.modal-content select {
+    margin-bottom: 10px;
+}
+
+.modal-content .primary-btn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.close-btn {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background: #171c38;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    line-height: 2;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width: 750px) {
+
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .hero {
+        padding: 60px 7%;
+    }
+
+    .recommend select {
+        margin: 0 0 12px;
+        max-width: 100%;
+    }
+
+    .registration-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">🌈 KidsConnect</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#activities">Activities</a>
+        <a href="#recommend">Discover</a>
+        <a href="#registrations">Registrations</a>
+    </nav>
+
+    <button id="themeBtn">🌙</button>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tag">COMMUNITY ACTIVITY DIRECTORY</span>
+
+        <h1>
+            Discover. Learn.
+            <span>Grow.</span>
+        </h1>
+
+        <p>
+            Explore amazing sports, creative, educational
+            and cultural activities in your community.
+        </p>
+
+        <a href="#activities" class="primary-btn">
+            Explore Activities →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <h2 id="totalActivities">0</h2>
+        <p>Activities</p>
+    </div>
+
+    <div class="stat">
+        <h2 id="totalCategories">0</h2>
+        <p>Categories</p>
+    </div>
+
+    <div class="stat">
+        <h2 id="totalRegistrations">0</h2>
+        <p>Registrations</p>
+    </div>
+
+</section>
+
+
+<!-- ACTIVITIES -->
+
+<section class="section" id="activities">
+
+    <div class="section-heading">
+        <h2>Explore Activities</h2>
+        <p>Find something exciting to learn and experience.</p>
+    </div>
+
+    <div class="filters">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="🔍 Search activities..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Sports">Sports</option>
+            <option value="Art">Art</option>
+            <option value="Music">Music</option>
+            <option value="Education">Education</option>
+            <option value="Dance">Dance</option>
+        </select>
+
+        <select id="ageFilter">
+            <option value="all">All Age Groups</option>
+            <option value="5-8">5-8 Years</option>
+            <option value="9-12">9-12 Years</option>
+            <option value="13-16">13-16 Years</option>
+        </select>
+
+    </div>
+
+    <div class="activity-grid" id="activityGrid"></div>
+
+</section>
+
+
+<!-- RECOMMENDATIONS -->
+
+<section class="section recommend" id="recommend">
+
+    <h2>🤖 Smart Activity Finder</h2>
+
+    <p>
+        Find activities according to your interests.
+    </p>
+
+    <select id="interestInput">
+        <option value="">Choose your interest</option>
+        <option value="Sports">Sports</option>
+        <option value="Art">Art</option>
+        <option value="Music">Music</option>
+        <option value="Education">Education</option>
+        <option value="Dance">Dance</option>
+    </select>
+
+    <button class="primary-btn" id="recommendBtn">
+        Find Activities
+    </button>
+
+    <div id="recommendResults"></div>
+
+</section>
+
+
+<!-- REGISTRATIONS -->
+
+<section class="section" id="registrations">
+
+    <div class="section-heading">
+        <h2>My Registrations</h2>
+        <p>Manage your activity registrations.</p>
+    </div>
+
+    <div id="registrationList"></div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🌈 KidsConnect</h2>
+
+    <p>
+        Connecting children with opportunities
+        to learn and grow.
+    </p>
+
+    <p>© 2026 KidsConnect Community Platform</p>
+
+</footer>
+
+
+<!-- REGISTRATION MODAL -->
+
+<div class="modal" id="registerModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" id="closeModal">✕</button>
+
+        <h2>Activity Registration</h2>
+
+        <form id="registrationForm">
+
+            <input type="hidden" id="activityId">
+
+            <label>Parent / Guardian Name</label>
+            <input type="text" id="parentName" required>
+
+            <label>Contact Email</label>
+            <input type="email" id="parentEmail" required>
+
+            <label>Child's Age Group</label>
+
+            <select id="childAge" required>
+                <option value="">Select Age</option>
+                <option value="5-8">5-8 Years</option>
+                <option value="9-12">9-12 Years</option>
+                <option value="13-16">13-16 Years</option>
+            </select>
+
+            <button type="submit" class="primary-btn">
+                Submit Registration
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// ===== ACTIVITY DATA =====
+
+const activities = [
+
+    {
+        id: 1,
+        name: "Football Training",
+        category: "Sports",
+        age: "9-12",
+        location: "Community Sports Ground",
+        description: "Learn teamwork and football skills.",
+        image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600"
+    },
+
+    {
+        id: 2,
+        name: "Creative Painting",
+        category: "Art",
+        age: "5-8",
+        location: "Community Art Centre",
+        description: "Explore creativity through painting.",
+        image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600"
+    },
+
+    {
+        id: 3,
+        name: "Music Academy",
+        category: "Music",
+        age: "13-16",
+        location: "Music Learning Centre",
+        description: "Discover music and instruments.",
+        image: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=600"
+    },
+
+    {
+        id: 4,
+        name: "Science Workshop",
+        category: "Education",
+        age: "9-12",
+        location: "Learning Centre",
+        description: "Discover science through fun activities.",
+        image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600"
+    },
+
+    {
+        id: 5,
+        name: "Dance Classes",
+        category: "Dance",
+        age: "5-8",
+        location: "Community Dance Studio",
+        description: "Discover rhythm and creative movement.",
+        image: "https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=600"
+    },
+
+    {
+        id: 6,
+        name: "Basketball Club",
+        category: "Sports",
+        age: "13-16",
+        location: "Community Basketball Court",
+        description: "Learn basketball and teamwork.",
+        image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600"
+    }
+
+];
+
+
+// ===== LOCAL STORAGE =====
+
+let registrations =
+    JSON.parse(localStorage.getItem("registrations")) || [];
+
+let favorites =
+    JSON.parse(localStorage.getItem("favorites")) || [];
+
+
+// ===== RENDER ACTIVITIES =====
+
+const grid = document.getElementById("activityGrid");
+
+function renderActivities(data) {
+
+    grid.innerHTML = "";
+
+    if (data.length === 0) {
+        grid.textContent = "No activities found.";
+        return;
+    }
+
+    data.forEach(activity => {
+
+        const isFavorite = favorites.includes(activity.id);
+
+        const card = document.createElement("article");
+
+        card.className = "card";
+
+        card.innerHTML = `
+
+            <img
+                src="${activity.image}"
+                alt="Activity image"
+            >
+
+            <div class="card-content">
+
+                <h3>${activity.name}</h3>
+
+                <p>📚 ${activity.category}</p>
+
+                <p>👦 Ages ${activity.age} years</p>
+
+                <p>📍 ${activity.location}</p>
+
+                <p>${activity.description}</p>
+
+                <div class="card-actions">
+
+                    <button data-register="${activity.id}">
+                        Register
+                    </button>
+
+                    <button
+                        class="favorite"
+                        data-favorite="${activity.id}"
+                    >
+                        ${isFavorite ? "❤️" : "♡"}
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+// ===== SEARCH AND FILTER =====
+
+function filterActivities() {
+
+    const search =
+        document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const category =
+        document.getElementById("categoryFilter").value;
+
+    const age =
+        document.getElementById("ageFilter").value;
+
+    const filtered = activities.filter(activity => {
+
+        const matchSearch =
+            activity.name.toLowerCase().includes(search) ||
+            activity.description.toLowerCase().includes(search);
+
+        const matchCategory =
+            category === "all" ||
+            activity.category === category;
+
+        const matchAge =
+            age === "all" ||
+            activity.age === age;
+
+        return matchSearch && matchCategory && matchAge;
+
+    });
+
+    renderActivities(filtered);
+
+}
+
+document.getElementById("searchInput")
+    .addEventListener("input", filterActivities);
+
+document.getElementById("categoryFilter")
+    .addEventListener("change", filterActivities);
+
+document.getElementById("ageFilter")
+    .addEventListener("change", filterActivities);
+
+
+// ===== STATISTICS =====
+
+function updateStats() {
+
+    document.getElementById("totalActivities")
+        .textContent = activities.length;
+
+    document.getElementById("totalCategories")
+        .textContent =
+        new Set(activities.map(a => a.category)).size;
+
+    document.getElementById("totalRegistrations")
+        .textContent = registrations.length;
+
+}
+
+
+// ===== SAVE DATA =====
+
+function saveData() {
+
+    localStorage.setItem(
+        "registrations",
+        JSON.stringify(registrations)
+    );
+
+    localStorage.setItem(
+        "favorites",
+        JSON.stringify(favorites)
+    );
+
+}
+
+
+// ===== REGISTRATION MODAL =====
+
+const modal = document.getElementById("registerModal");
+
+function openRegistration(id) {
+
+    document.getElementById("activityId").value = id;
+
+    modal.style.display = "flex";
+
+}
+
+function closeRegistration() {
+
+    modal.style.display = "none";
+
+}
+
+document.getElementById("closeModal")
+    .addEventListener("click", closeRegistration);
+
+modal.addEventListener("click", event => {
+
+    if (event.target === modal) {
+        closeRegistration();
+    }
+
+});
+
+
+// ===== SUBMIT REGISTRATION =====
+
+document.getElementById("registrationForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const registration = {
+
+            id: Date.now(),
+
+            activityId: Number(
+                document.getElementById("activityId").value
+            ),
+
+            parent: document.getElementById("parentName")
+                .value.trim(),
+
+            email: document.getElementById("parentEmail")
+                .value.trim(),
+
+            age: document.getElementById("childAge").value
+
+        };
+
+        if (!registration.parent || !registration.email) {
+            alert("Please complete all fields.");
+            return;
+        }
+
+        registrations.push(registration);
+
+        saveData();
+
+        renderRegistrations();
+
+        updateStats();
+
+        this.reset();
+
+        closeRegistration();
+
+        alert("Registration saved successfully!");
+
+    });
+
+
+// ===== SHOW REGISTRATIONS =====
+
+function renderRegistrations() {
+
+    const list =
+        document.getElementById("registrationList");
+
+    list.innerHTML = "";
+
+    if (registrations.length === 0) {
+
+        list.textContent = "No registrations yet.";
+
+        return;
+
+    }
+
+    registrations.forEach(reg => {
+
+        const activity = activities.find(
+            a => a.id === reg.activityId
+        );
+
+        if (!activity) return;
+
+        const item = document.createElement("div");
+
+        item.className = "registration-item";
+
+        const details = document.createElement("span");
+
+        details.textContent =
+            `${activity.name} | ${reg.parent} | Ages ${reg.age}`;
+
+        const remove = document.createElement("button");
+
+        remove.className = "remove-btn";
+
+        remove.textContent = "Cancel";
+
+        remove.addEventListener("click", () => {
+
+            registrations = registrations.filter(
+                r => r.id !== reg.id
+            );
+
+            saveData();
+
+            renderRegistrations();
+
+            updateStats();
+
+        });
+
+        item.append(details, remove);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+// ===== FAVOURITES =====
+
+grid.addEventListener("click", event => {
+
+    const registerButton =
+        event.target.closest("[data-register]");
+
+    const favoriteButton =
+        event.target.closest("[data-favorite]");
+
+    if (registerButton) {
+
+        openRegistration(
+            Number(registerButton.dataset.register)
+        );
+
+    }
+
+    if (favoriteButton) {
+
+        const id = Number(
+            favoriteButton.dataset.favorite
+        );
+
+        favorites = favorites.includes(id)
+            ? favorites.filter(f => f !== id)
+            : [...favorites, id];
+
+        saveData();
+
+        filterActivities();
+
+    }
+
+});
+
+
+// ===== SMART RECOMMENDATION =====
+
+document.getElementById("recommendBtn")
+    .addEventListener("click", () => {
+
+        const interest =
+            document.getElementById("interestInput").value;
+
+        const result =
+            document.getElementById("recommendResults");
+
+        result.innerHTML = "";
+
+        if (!interest) {
+
+            result.textContent = "Please select an interest.";
+
+            return;
+
+        }
+
+        const matches = activities.filter(
+            a => a.category === interest
+        );
+
+        if (matches.length === 0) {
+
+            result.textContent = "No matching activities found.";
+
+            return;
+
+        }
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = "Recommended Activities";
+
+        result.appendChild(heading);
+
+        matches.forEach(activity => {
+
+            const p = document.createElement("p");
+
+            p.textContent = "⭐ " + activity.name;
+
+            result.appendChild(p);
+
+        });
+
+    });
+
+
+// ===== DARK MODE =====
+
+document.getElementById("themeBtn")
+    .addEventListener("click", () => {
+
+        document.body.classList.toggle("dark");
+
+        const dark =
+            document.body.classList.contains("dark");
+
+        document.getElementById("themeBtn").textContent =
+            dark ? "☀️" : "🌙";
+
+    });
+
+
+// ===== INITIALIZE =====
+
+renderActivities(activities);
+
+renderRegistrations();
+
+updateStats();
+
+</script>
+
+</body>
+</html>
